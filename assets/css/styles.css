@@ -204,6 +204,18 @@ body[data-page="home"] .header-bar { background: var(--black); }
 .hero__slide.is-active { opacity: 1; }
 .hero__slide picture { display: block; width: 100%; height: 100%; }
 .hero__slide img { width: 100%; height: 100%; object-fit: cover; }
+/* Close-up photos: show the whole frame, fill the sides with a dark blurred copy. */
+.hero__slide--fit { overflow: hidden; background: var(--black); }
+.hero__slide--fit .hero__fit-bg {
+  position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px);
+  object-fit: cover; filter: blur(36px) brightness(0.45) saturate(1.1);
+}
+.hero__slide--fit picture { position: relative; }
+.hero__slide--fit picture img { object-fit: contain; }
+@media (max-width: 640px) {
+  .hero__slide--fit .hero__fit-bg { display: none; }
+  .hero__slide--fit picture img { object-fit: cover; }
+}
 .hero__controls {
   position: absolute; z-index: 2; inset: auto 0 18px;
   display: flex; align-items: center; justify-content: center; gap: 12px;
