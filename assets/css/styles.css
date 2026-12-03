@@ -582,4 +582,6 @@ body[data-page="home"] .header-bar { background: var(--black); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   .hero__slide img { transform: none !important; }
+  /* The hero photos still rotate; keep a soft crossfade instead of an abrupt cut. */
+  .hero__slide { transition-duration: 0.6s !important; }
 }

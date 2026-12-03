@@ -179,8 +179,10 @@ window.addEventListener("resize", () => { if (window.innerWidth > 1100) setNav(f
 const slides = [...document.querySelectorAll("[data-slide]")];
 const dots = [...document.querySelectorAll("[data-dot]")];
 const pauseSlideshow = document.querySelector("[data-slideshow-pause]");
-let slideshowPaused = reduceMotion;
-let slideshowHovered = false;
+// The photos always rotate on their own. Only the pause button (or a hidden tab) stops them;
+// hovering, clicking a dot or the OS "reduce motion" setting must not freeze the hero.
+const SLIDE_MS = 6000;
+let slideshowPaused = false;
 let current = 0;
 let timer;
 
@@ -200,20 +202,16 @@ function showSlide(i) {
 }
 function startAutoplay() {
   clearInterval(timer);
-  if (slideshowPaused || slideshowHovered || document.hidden || hero?.contains(document.activeElement) || slides.length < 2) return;
-  timer = setInterval(() => showSlide(current + 1), 6500);
+  if (slideshowPaused || document.hidden || slides.length < 2) return;
+  timer = setInterval(() => showSlide(current + 1), SLIDE_MS);
 }
 if (slides.length) {
-  pauseSlideshow?.setAttribute("aria-pressed", String(slideshowPaused));
+  pauseSlideshow?.setAttribute("aria-pressed", "false");
   pauseSlideshow?.addEventListener("click", () => {
     slideshowPaused = !slideshowPaused;
     pauseSlideshow.setAttribute("aria-pressed", String(slideshowPaused));
     startAutoplay();
   });
-  hero?.addEventListener("mouseenter", () => { slideshowHovered = true; clearInterval(timer); });
-  hero?.addEventListener("mouseleave", () => { slideshowHovered = false; startAutoplay(); });
-  hero?.addEventListener("focusin", () => clearInterval(timer));
-  hero?.addEventListener("focusout", () => setTimeout(startAutoplay, 0));
   dots.forEach((d) => d.addEventListener("click", () => { showSlide(Number(d.dataset.dot)); startAutoplay(); }));
   document.addEventListener("visibilitychange", () => { if (document.hidden) clearInterval(timer); else startAutoplay(); });
   showSlide(0);
