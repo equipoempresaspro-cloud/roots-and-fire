@@ -301,6 +301,50 @@ if ("IntersectionObserver" in window && !reduceMotion) {
   revealEls.forEach((el) => el.classList.add("is-in"));
 }
 
+/* ---------- Dish photos build up from the bottom the first time they appear ---------- */
+// As soon as a dish comes into view (scrolling down), its photo plays a one-time build-up from the
+// bottom (~1 s). After that it stays as a normal photo. Dishes reached while scrolling up, or already
+// above the screen on load, are shown complete with no animation.
+const dishPhotos = [...document.querySelectorAll(".dish-card__img")];
+if (dishPhotos.length) {
+  document.documentElement.classList.add("reveal-wipe");
+  const show = (box, animate) => {
+    if (!animate) box.classList.add("no-anim");
+    box.classList.add("is-built");
+    if (!animate) requestAnimationFrame(() => requestAnimationFrame(() => box.classList.remove("no-anim")));
+  };
+  if (!("IntersectionObserver" in window)) {
+    dishPhotos.forEach((box) => show(box, false));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const box = entry.target.querySelector(".dish-card__img");
+        const fromAbove = entry.boundingClientRect.top < 0;
+        // Entering from above (scrolling up) → show it as soon as it peeks in, no animation.
+        // Entering from below → animate once a quarter of the dish is visible.
+        if (!fromAbove && entry.intersectionRatio < 0.25) return;
+        show(box, !fromAbove);
+        io.unobserve(entry.target);
+      });
+    }, { threshold: [0, 0.25] });
+    dishPhotos.forEach((box) => io.observe(box.closest(".dish-card") || box));
+    // Anything already scrolled past (fast scrolls, links to #anchors, reloads mid-page) is shown
+    // complete right away, so scrolling back up never reveals an empty frame.
+    let pending = false;
+    const markPassed = () => {
+      pending = false;
+      dishPhotos.forEach((box) => {
+        if (box.classList.contains("is-built")) return;
+        const card = box.closest(".dish-card") || box;
+        if (card.getBoundingClientRect().bottom < 0) { show(box, false); io.unobserve(card); }
+      });
+    };
+    window.addEventListener("scroll", () => { if (!pending) { pending = true; requestAnimationFrame(markPassed); } }, { passive: true });
+    window.addEventListener("load", markPassed);
+  }
+}
+
 /* ---------- Footer year ---------- */
 const yearEl = document.querySelector("[data-year]");
 if (yearEl) yearEl.textContent = new Date().getFullYear();

@@ -264,11 +264,40 @@ body[data-page="home"] .header-bar { background: var(--black); }
 .dish-card__meta { font-size: 11.5px; letter-spacing: 0.04em; color: rgba(20, 16, 6, 0.6); }
 .dish-card h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 4.6vw, 58px); line-height: 0.95; margin-top: 0; }
 .dish-card__copy p:not(.dish-card__meta) { font-size: 18px; line-height: 1.6; max-width: 32ch; color: var(--stone); }
-.dish-card__link {
-  justify-self: start; font-size: 11.5px; letter-spacing: 0.04em; color: var(--ink);
-  text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; transition: opacity .2s;
+.dish-card__copy .btn-ue { justify-self: start; margin-top: 4px; }
+
+/* Uber Eats order button: brand green (#06C167) with black text and the Uber Eats app icon */
+.btn-ue {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 6px 16px 6px 6px; border-radius: 8px; border: 0;
+  background: #06C167; color: #000;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase;
+  line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color .2s;
 }
-.dish-card__link:hover { opacity: .6; }
+.btn-ue:hover { background: #05A85A; }
+.btn-ue .ue-icon { width: 32px; height: 32px; flex: none; border-radius: 7px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16); }
+.btn-ue--sm { padding: 4px 12px 4px 4px; font-size: 11px; gap: 8px; }
+.btn-ue--sm .ue-icon { width: 26px; height: 26px; border-radius: 6px; }
+.btn-ue--lg { padding: 8px 22px 8px 8px; font-size: 13px; gap: 12px; }
+.btn-ue--lg .ue-icon { width: 40px; height: 40px; border-radius: 9px; }
+/* Small icon next to "Uber Eats" in the header menu and the footer */
+.ue-item, .ue-link { display: inline-flex; align-items: center; gap: 8px; }
+.ue-item .ue-icon { width: 22px; height: 22px; border-radius: 5px; }
+.order-menu__panel a.ue-item { justify-content: flex-start; align-items: center; }
+.ue-item span[aria-hidden] { margin-left: auto; }
+.ue-link .ue-icon { width: 18px; height: 18px; border-radius: 4px; }
+
+/* Dish photos build up from the bottom once, when the dish first appears (.is-built set by main.js) */
+.reveal-wipe .dish-card__img { clip-path: inset(100% 0 0 0); transition: clip-path 1.1s cubic-bezier(0.77, 0, 0.18, 1); }
+.reveal-wipe .dish-card__img.is-built { clip-path: inset(0 0 0 0); }
+.reveal-wipe .dish-card__img img {
+  transform: translateY(5%) scale(1.12); transform-origin: center bottom;
+  transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-wipe .dish-card__img.is-built img { transform: none; }
+/* Shown without animation (reached while scrolling up, or already passed on load) */
+html .dish-card__img.no-anim, html .dish-card__img.no-anim img { transition: none !important; }
 .menu-download { display: grid; justify-items: center; gap: 12px; margin-top: 40px; text-align: center; }
 .menu-download p { font-size: 14px; color: var(--stone); }
 .menu-download [aria-disabled="true"] { opacity: .5; cursor: default; }
@@ -597,4 +626,7 @@ body[data-page="home"] .header-bar { background: var(--black); }
   .hero__slide img { transform: none !important; }
   /* The hero photos still rotate; keep a soft crossfade instead of an abrupt cut. */
   .hero__slide { transition-duration: 0.6s !important; }
+  /* Dish photos still build up from the bottom (an uncovering, not movement), but without the zoom. */
+  .dish-card__img img { transform: none !important; }
+  .reveal-wipe .dish-card__img { transition-duration: 0.9s !important; }
 }
