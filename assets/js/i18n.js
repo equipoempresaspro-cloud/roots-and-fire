@@ -79,7 +79,7 @@ window.RF_I18N = {
 
     altHeroWings: "Chef terminando unas alitas glaseadas en un plato azul y blanco",
     altHeroBurger: "Smash burger con huevo frito y papas onduladas doradas",
-    altHeroTequenos: "Tequeños dorados y crocantes alrededor de una salsa verde",
+    altHeroChaufa: "Arroz chaufa al wok con champiñones, pollo, vainitas y cebollita china en un bowl amarillo",
     slidesLabel: "Fotografías",
     pauseSlideshow: "Pausar o reanudar las fotografías",
     altHero1: "Tallarín saltado en un bowl de cerámica negra",

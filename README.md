@@ -12,7 +12,7 @@ Abrir http://localhost:5173. Para verlo en español: http://localhost:5173/?lang
 
 ## Dirección de diseño
 
-- **Hero** inspirado en Five Acres: tres fotografías a pantalla completa, sin texto, botones de pedido ni contadores sobre las imágenes; indicadores inferiores y control de pausa. Encuadres independientes para escritorio y móvil. Fotos del Drive: `IMG_0422.JPG` (alitas), `IMG_8202.HEIC` (hamburguesa) y `IMG_0317.HEIC` (tequeños), optimizadas como `hero-*.webp`.
+- **Hero** inspirado en Five Acres: tres fotografías a pantalla completa, sin texto, botones de pedido ni contadores sobre las imágenes; indicadores inferiores y control de pausa. Encuadres independientes para escritorio y móvil. Fotos: alitas (`IMG_0422.JPG` del Drive), hamburguesa (`smash-burger-wide.jpg`) y chaufa con champiñones (`mushroom-chaufa.jpg`), optimizadas como `hero-*.webp`. La portada es muy panorámica (en una laptop, unos 1400 × 600 px): funcionan mejor las fotos horizontales tomadas con algo de espacio alrededor del plato; los primeros planos se ven demasiado grandes.
 - **Secciones** inspiradas en Firedoor (páginas Events y About de firedoor.com.au): títulos serif finos, textos cortos en mayúsculas monoespaciadas, paneles blancos, bloques foto/texto alternados, formulario de eventos en un bloque de color y el nombre gigante en el pie.
 - **Colores**: la paleta de rootsandfirenyc.com (`#DCA54A` dorado, `#D09A40`, `#FFFFFF` blanco, `#0E0D06`, `#141006`, `#1B1B1B`, `#2E2D2A`, blanco).
 - **Tipografías**: Instrument Serif (títulos), DM Mono (etiquetas y textos cortos), Plus Jakarta Sans (la del sitio actual, para textos largos y formularios).
